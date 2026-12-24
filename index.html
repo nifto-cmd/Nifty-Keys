@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nifty Keys</title>
 <meta name="claude:search" content="Nifty Keys is a mechanical keyboard sound toy: a whole compact 60% keyboard you click, tap, strum or type on, and four switch sounds, Thocky, Creamy, Poppy and Clacky, each with its own colour theme. A second tab is a 20 second typing test with WPM, a speed graph, missed keys and challenge links. A third tab, Monster, is a ten level typing battle against cartoon animal cards, one word at a time before the timer runs out, with word effects, a charged ultimate and two boss fights where you type hide to dodge. Like a switch tester, typing speed test or typing RPG.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 100%22 role=%22img%22 aria-label=%22Nifty Keys%22%3E%3Cg fill=%22none%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22 stroke-width=%2229%22%3E%3Cpath stroke=%22var(--logo-side,%23a32c1b)%22 d=%22M21 63V21L71 71V29%22 transform=%22translate(2 12)%22/%3E%3Cpath stroke=%22var(--logo-side,%23a32c1b)%22 d=%22M21 63V21L71 71V29%22 transform=%22translate(2 6)%22/%3E%3Cpath stroke=%22var(--logo-top,%23ff5a3c)%22 d=%22M21 63V21L71 71V29%22 transform=%22translate(2 0)%22/%3E%3C/g%3E%3Cpath fill=%22var(--logo-stem,%23ffd84a)%22 d=%22M44.500 35.500h7v7h7v7h-7v7h-7v-7h-7v-7h7z%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Bowlby+One&family=Caveat:wght@600&family=Chakra+Petch:wght@600&family=Lexend:wght@400;500;600;700&family=Silkscreen&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Modak&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* one theme per sound: colours below, fonts in --lf/--lw/--ls; W can take its own accent through the --w* colours */
 :root{color-scheme:light dark;--bg:light-dark(#54382a,#271a14);--ink:#f8efe1;--soft:light-dark(#e2cfb9,#bfa890);--mat:light-dark(#23396b,#1a2b52);--matInk:#f4ece0;--case:light-dark(#4b4540,#433d38);--caseHi:light-dark(#68605a,#5b534d);--well:#241f1b;--cap:#ece7dd;--capSide:#d3cbbd;--edge:#2b2622;--legend:#2e2a26;--sub:#b7473c;--acc:#e88a3a;--chip:#ece7dd;--chipInk:#2e2a26;--pill:light-dark(#00000033,#ffffff12);--wcap:#22408c;--wside:#1a3170;--wlegend:#f2ede4;--wsub:#f2ede4;--mod:#7c746a;--modSide:#665f56;--modLegend:#f2ede4;--lf:Lexend,system-ui,sans-serif;--lw:500;--ls:.26;--df:"Bowlby One",Lexend,sans-serif;--dw:400}
@@ -394,11 +396,201 @@ footer{padding-bottom:16px;color:var(--soft);font-size:14px}.cred a{color:inheri
 #rpg-fx[data-wfx] .rpg-fly{color:var(--wfxc)}
 @media (pointer:coarse){#rpg-fx .wfx-claw,#rpg-fx .wfx-bolt{filter:none}}
 /* WORD FX END: css */
+/* ==== redesign a ==== */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.logo{display:flex;align-items:center;line-height:1}
+.logo svg{display:block;height:var(--lh,56px);width:auto;overflow:visible}
+:root{--logo-stem:#6d58a3}:root[data-sound=creamy]{--logo-stem:#e6d9b6}:root[data-sound=poppy]{--logo-stem:#f0846f}:root[data-sound=clacky]{--logo-stem:#8a5231}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl .vol{gap:8px}
+#fx,#fx2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.probe{position:absolute;visibility:hidden}
+.seg label:not(:hover) .wv{opacity:1}
+.tog{white-space:nowrap}
+.tt-kb.tt-live span.on{background:var(--chip);color:var(--chipInk)}
+.tt-redo{background:var(--bg)}
+
+/* A. Keyscape: the board is a huge 3D object at the front of a landscape; key presses move the hills */
+:root{--page:min(1200px,calc((100dvh - 400px)*2.5));
+ --sky:light-dark(#1b3a96,#0a1846);--sky2:light-dark(#4a74d6,#22408c);--sun:light-dark(#f58b2e,#e0702a);--h1:light-dark(#d14b3a,#a33329);--h1s:light-dark(#a2342c,#75231f);--h2:light-dark(#7f2830,#591b24);--h2s:light-dark(#611d28,#42141c);--ground:light-dark(#3b1520,#260d16);--ring:#f58b2e;
+ --word:#fff1d6;--wordSh:light-dark(#0f2461,#050d2a);--skyInk:#fff6e6;--gInk:#ffeedd;
+ --bg:light-dark(#3b1520,#260d16);--ink:#fff1de;--soft:#e6bfae;--pill:#ffffff1c;--acc:#f58b2e;--chip:#f58b2e;--chipInk:#2a0f10;
+ --t1:#f58b2e;--t1s:#b75a14;--t1i:#33150f;--t2:#f4ead8;--t2s:#b9ab90;--t2i:#33150f;
+ --logo-top:#fff1d6;--logo-side:#f58b2e;--logo-word:#fff6e6;--big:"Bowlby One",sans-serif;--bigw:400;--bigs:1;--nm:'Thocky'}
+:root[data-sound=creamy]{--sky:light-dark(#ff8fab,#3d1230);--sky2:light-dark(#ffd3cf,#a34468);--sun:light-dark(#fff7e6,#ffd9c7);--h1:light-dark(#fff3e6,#e58ba2);--h1s:light-dark(#ffd9cd,#c96a87);--h2:light-dark(#ffb9c7,#a63f66);--h2s:light-dark(#ff9fb4,#872f53);--ground:light-dark(#fff0e6,#5a1c3c);--ring:light-dark(#ff7d9e,#ff9fb8);
+ --word:light-dark(#b3124e,#fff0e4);--wordSh:light-dark(#fff3e6,#7a1f4a);--skyInk:light-dark(#4d0b26,#fff0f3);--gInk:light-dark(#5a1030,#ffe6ec);
+ --bg:light-dark(#fff0e6,#4a1631);--ink:light-dark(#5a1030,#ffe6ec);--soft:light-dark(#8a3a58,#e7a9bd);--pill:light-dark(#d8335f1c,#ffffff1c);--acc:light-dark(#c4205a,#ff8fab);--chip:light-dark(#b3124e,#ffb9c7);--chipInk:light-dark(#fff,#4d0b26);
+ --t1:light-dark(#b3124e,#ffb9c7);--t1s:light-dark(#7a0632,#c9718a);--t1i:light-dark(#fff,#4d0b26);--t2:#fff6ec;--t2s:#e7b9ae;--t2i:#5a1030;
+ --logo-top:light-dark(#b3124e,#d3265f);--logo-side:light-dark(#6d052c,#7a0632);--logo-word:light-dark(#4d0b26,#fff0f3);--big:Modak,"Baloo 2",sans-serif;--bigw:400;--bigs:1.18;--nm:'Creamy'}
+:root[data-sound=poppy]{--sky:light-dark(#ffc91f,#160d47);--sky2:light-dark(#ffe58a,#43249a);--sun:#ff4f7b;--h1:light-dark(#19b8a1,#1f9f90);--h1s:light-dark(#0f9583,#157c70);--h2:light-dark(#4a35c0,#3a2a9e);--h2s:light-dark(#38269c,#2b1f7d);--ground:light-dark(#22195a,#120b38);--ring:#5fe0c8;
+ --word:light-dark(#f0265b,#ffd84a);--wordSh:light-dark(#22195a,#ff4f7b);--skyInk:light-dark(#22195a,#fff4c2);--gInk:#fff4c2;
+ --bg:light-dark(#22195a,#120b38);--ink:#fff4c2;--soft:#c3baf2;--pill:#ffffff1c;--acc:#ff6b91;--chip:#ffd84a;--chipInk:#22195a;
+ --t1:light-dark(#d81b50,#ffd84a);--t1s:light-dark(#960b35,#c39a12);--t1i:light-dark(#fff,#22195a);--t2:light-dark(#fff8dc,#5fe0c8);--t2s:light-dark(#d9c98c,#2f9c88);--t2i:#22195a;
+ --logo-top:light-dark(#22195a,#fff4c2);--logo-side:light-dark(#d81b50,#5fe0c8);--logo-word:light-dark(#22195a,#fff4c2);--big:Silkscreen,sans-serif;--bigw:700;--bigs:.86;--nm:'Poppy'}
+:root[data-sound=clacky]{--sky:light-dark(#a9c9f2,#08142e);--sky2:light-dark(#f4f9ff,#26508f);--sun:light-dark(#ffffff,#dcebff);--h1:light-dark(#7ba4ea,#3a66b4);--h1s:light-dark(#5b87d6,#2a5097);--h2:light-dark(#2f60bd,#1c3f80);--h2s:light-dark(#234b99,#153163);--ground:light-dark(#142c5a,#0a1833);--ring:#a9c9f2;
+ --word:light-dark(#10264f,#eaf3ff);--wordSh:light-dark(#ffffff,#2f60bd);--skyInk:light-dark(#10264f,#eaf3ff);--gInk:#e6f0ff;
+ --bg:light-dark(#142c5a,#0a1833);--ink:#eef5ff;--soft:#b3cbef;--pill:#ffffff1c;--acc:#8fb8ff;--chip:#fff;--chipInk:#10264f;
+ --t1:light-dark(#1f52b5,#a9c9f2);--t1s:light-dark(#0f2f73,#5b87d6);--t1i:light-dark(#fff,#10264f);--t2:#fff;--t2s:#9fb4d3;--t2i:#10264f;
+ --logo-top:#fff;--logo-side:light-dark(#1f52b5,#5b87d6);--logo-word:light-dark(#10264f,#eaf3ff);--big:"Big Shoulders Display",sans-serif;--bigw:900;--bigs:1.24;--nm:'Clacky'}
+html{background:var(--ground)}
+body{background:none;min-height:100dvh;height:auto}
+#fx{z-index:0}#fx2{z-index:2}
+header,footer,main{max-width:none}
+header{position:relative;z-index:4;padding:18px 32px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--skyInk)}
+.logo{--lh:58px;justify-self:start}
+header .ctl{justify-self:end}
+#tag{display:none!important}
+/* tabs: three real keycaps standing in their own plate, the open one is held down */
+.tabs{gap:10px;padding:14px 12px 13px;border-radius:18px;background:var(--ground);box-shadow:0 5px 0 color-mix(in srgb,var(--ground),#000 45%)}
+.tabs a,.tabs a:hover,.tabs a[aria-selected=true]{box-shadow:none}
+.tabs a{position:relative;display:block;min-height:0;color:var(--t2i);font:var(--dw) 18px/1 var(--df);--drop:9px}
+.tabs a>span{position:relative;display:grid;place-items:center;height:54px;padding:0 26px 6px;border-radius:11px;white-space:nowrap;background:var(--t2s);box-shadow:0 var(--drop) 0 color-mix(in srgb,var(--t2s),#000 38%);transform:translateY(-6px);transition:transform 60ms,box-shadow 60ms}
+.tabs a>span::before{content:'';position:absolute;inset:3px 6px 10px;border-radius:9px;background:linear-gradient(color-mix(in srgb,var(--t2),#fff 25%),var(--t2) 60%)}
+.tabs a>span>em{position:relative;font-style:normal}
+.tabs a:hover>span{transform:translateY(-8px)}
+.tabs a:active,.tabs a[aria-selected=true]{--drop:1px}
+.tabs a:active>span,.tabs a[aria-selected=true]>span{transform:translateY(2px)}
+.tabs a[aria-selected=true]{--t2:var(--t1);--t2s:var(--t1s);color:var(--t1i)}
+.tabs a:focus-visible{outline:3px solid var(--gInk);outline-offset:3px;border-radius:11px}
+.ctl .tog,.ctl .vol{color:var(--gInk);background:var(--ground)}
+.ctl .tog{min-height:46px;box-shadow:0 4px 0 color-mix(in srgb,var(--ground),#000 45%);padding:0 14px;font-size:15px}
+.ctl .tog[aria-pressed=true]{background:var(--chip);color:var(--chipInk)}
+.ctl .vol{padding:0 14px;border-radius:10px;font-size:15px}.ctl .vol input{width:84px}
+/* what you type stands on the horizon, as big as the hills */
+#kw{position:fixed;z-index:1;left:0;right:0;top:calc(100dvh*.1);--fs:calc(min(24vw,39dvh)*var(--bigs));height:calc(var(--fs)*1.12);margin:0;padding:0 2vw;font:var(--bigw) var(--fs)/1.12 var(--big);color:var(--word);letter-spacing:-.02em}
+:root[data-sound] #kw{text-shadow:calc(var(--fs)*.022) calc(var(--fs)*.03) 0 var(--wordSh)}
+#kw:empty::before{content:var(--nm);font:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:inherit}
+#kw span{animation:up .16s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes up{from{transform:translateY(45%) scale(.9,.6)}}
+#kw.out{transform:translateY(12%)}
+main{position:relative;z-index:auto;padding:0;display:flex;flex-direction:column}
+main>div{flex:1;display:flex;flex-direction:column}
+.mat{background:none;box-shadow:none;border-radius:0;padding:0;margin:auto auto 0;width:min(calc(100% - 32px),var(--page))}
+.board{position:relative;z-index:3;transform:perspective(1500px) rotateX(44deg);transform-origin:50% 100%;transform-style:preserve-3d;margin-top:-20px;background:linear-gradient(180deg,var(--case),var(--caseHi));box-shadow:0 0 0 2px #ffffff18 inset,0 0 70px 26px #0007;border-radius:20px}
+/* case front */
+.board::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 12px);height:34px;border-radius:0 0 18px 18px;background:linear-gradient(var(--caseHi),color-mix(in srgb,var(--case),#000 45%));transform-origin:top;transform:translateZ(-1px) rotateX(-62deg)}
+.grid,.key,.cap{transform-style:preserve-3d}
+.key{--z:calc(var(--u)*.34)}
+.cap{transform:translateZ(var(--z));background:var(--capSide);box-shadow:none;border-radius:calc(var(--u)*.1);transition:transform 60ms cubic-bezier(.2,.8,.3,1.2),opacity .25s}
+.cap i{left:6%;right:6%;top:3%;bottom:9%}
+.cap::before{content:'';position:absolute;left:1px;right:1px;top:calc(100% - 3px);height:var(--z);background:linear-gradient(var(--capSide),color-mix(in srgb,var(--capSide),#000 42%));transform-origin:top;transform:rotateX(-78deg);border-radius:0 0 6px 6px}
+.key.down .cap{transform:translateZ(calc(var(--z)*.28));box-shadow:none}
+.key.down .cap i{background:color-mix(in srgb,var(--cap),#fff 45%)}
+.key:focus-visible .cap{outline:3px solid var(--acc)}
+/* lifted: bare switches stand on the plate */
+.lift .cap,.lift .key.down .cap{transform:translateZ(calc(var(--u)*2.4));opacity:0}
+.lift .sw{transform:translateZ(calc(var(--u)*.1))}.lift .st{transform:translateZ(calc(var(--u)*.05))}
+.lift .key.down .sw{transform:translateZ(0)}
+@keyframes kw-dip{0%,100%{transform:translateZ(var(--z))}45%{transform:translateZ(calc(var(--z)*.2))}}
+.panel{position:relative;z-index:4;display:block;max-width:none;width:100%;margin:0;background:var(--ground);color:var(--gInk)}
+[data-view=keys] .panel{margin-top:44px}
+/* sounds: one strip cut into the ground, edge to edge */
+.seg,:root:not([data-view=keys]) .seg{max-width:none;gap:0;grid-template-columns:repeat(4,1fr)}
+.seg label{grid-template-columns:auto auto 1fr;gap:0 14px;padding:12px 28px;border-radius:0;background:color-mix(in srgb,var(--ground),#fff calc(var(--i,0)*3%));transition:none}
+.seg input:nth-of-type(2)+label{--i:1.4}.seg input:nth-of-type(3)+label{--i:2.8}.seg input:nth-of-type(4)+label{--i:4.2}
+.seg label b{grid-row:1/3;width:58px;height:58px}
+.nm{line-height:1.1}
+#sw-thocky+label .nm{font:400 25px/1.15 "Bowlby One",sans-serif}#sw-creamy+label .nm{font:400 32px/.9 Modak,sans-serif}#sw-poppy+label .nm{font:700 24px/1.2 Silkscreen,sans-serif}#sw-clacky+label .nm{font:900 32px/.9 "Big Shoulders Display",sans-serif}
+.wv{grid-column:3;grid-row:1;height:34px}.wv path{stroke-width:2}
+.seg small{grid-row:2;grid-column:2/-1;line-height:1.3;margin-top:3px}
+.seg label:hover{background:color-mix(in srgb,var(--ground),var(--ring) 25%)}
+.seg input:checked+label{background:var(--chip);color:var(--chipInk)}
+.seg input:focus-visible+label{outline-offset:-5px;outline-color:var(--ring)}
+.seg input:checked:focus-visible+label{outline-color:var(--chipInk)}
+:root:not([data-view=keys]) .seg label b{width:34px;height:34px;grid-row:1}
+.note{display:none!important}
+footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);color:var(--gInk);align-items:center}
+#count{color:inherit}
+.nudge{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:170px;background:var(--chip)}.nudge a,.nudge button{color:var(--chipInk)}
+/* typing test: a billboard planted in the hills */
+.tt,.rpg{position:relative;z-index:3;margin:auto;color:var(--ink)}
+.tt{width:min(980px,calc(100vw - 32px))}
+.tt-top{padding:0 6px;align-items:flex-end}.tt-top>*{color:var(--skyInk)}
+.tt-time,.tt.run .tt-time{font:var(--bigw) clamp(64px,13dvh,120px)/1 var(--big);color:var(--word)}
+.tt-best{font-weight:600}
+.tt>.tt-box{background:var(--bg);padding:24px 34px;border-radius:20px;box-shadow:0 9px 0 color-mix(in srgb,var(--bg),#000 45%)}
+.tt-view{font-size:clamp(20px,4.6vw,32px)}
+.tt-w{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.tt:not(.focus) .tt-view{opacity:.22}
+.tt-msg span{background:var(--chip);color:var(--chipInk);font-weight:600;box-shadow:none}
+@media(min-width:700px){.tt-kb.tt-live{width:min(860px,100%);margin-top:26px;transform:perspective(900px) rotateX(38deg);transform-origin:50% 0;margin-bottom:-34px;padding:14px;border-radius:16px;background:var(--case);box-shadow:0 12px 0 color-mix(in srgb,var(--case),#000 50%)}.tt-kb.tt-live span{height:44px;font-size:17px;box-shadow:0 5px 0 var(--capSide)}}
+.tt-foot .tog{background:var(--bg);color:var(--ink);box-shadow:0 4px 0 color-mix(in srgb,var(--bg),#000 45%)}
+.tt-hint{color:var(--gInk)}.tt-foot{position:relative}
+.tt.done{background:var(--bg);border-radius:22px;padding:16px 30px}.tt.done .tt-top{display:none}
+.tt-big b{font:var(--bigw) clamp(70px,16vw,120px)/1 var(--big)}
+/* monster: it stands on the hills */
+.rpg{width:min(900px,calc(100vw - 32px));padding:14px 0 10px}
+.rpg-row{width:fit-content;margin:0 auto;padding:8px 24px;border-radius:14px;background:var(--bg);font-weight:600}
+.rpg:not(.tight) #mon,.rpg:not(.tight) #mon:has(.m-card){width:clamp(150px,32dvh,320px)}
+#rpg-note{color:var(--skyInk);font-weight:600}
+.rpg-box{background:var(--bg);padding:16px 22px;max-width:640px;border-radius:20px;box-shadow:0 8px 0 color-mix(in srgb,var(--bg),#000 45%)}
+.rpg-word{font:var(--bigw) clamp(38px,11vw,72px)/1.2 var(--big);letter-spacing:.01em}
+#rpg-arena .rpg-bar{background:var(--bg);height:16px;border:3px solid var(--bg)}
+#rpg-hpt,#rpg-atkl{width:fit-content;margin:4px auto;padding:0 12px;border-radius:8px;background:var(--bg);color:var(--ink)}#rpg-hpt:empty,#rpg-atkl:empty{display:none}
+.rpg-ultbtn{background:var(--bg);color:var(--ink)}
+.rpg-hint{color:var(--gInk)}
+#rpg-over{background:var(--bg);border-radius:20px;padding:20px 30px;margin-top:10px}
+.rpg .tt-foot{margin-top:10px}
+@media(max-width:1330px){.seg small{display:none}.seg label b{width:44px;height:44px}}
+@media(max-width:1180px){header{grid-template-columns:1fr auto;row-gap:14px}.ctl{grid-column:1/-1;grid-row:2;justify-self:center!important}.seg label{padding:12px 16px}}
+@media(min-width:1181px) and (max-width:1330px){.logo{--lh:44px}.ctl .vol input{width:60px}.ctl .tog{padding:0 10px}.tabs a>span{padding:0 16px 6px}}
+@media(max-width:760px){
+ :root{--page:100vw}
+ header{padding:12px 12px 0;grid-template-columns:1fr;justify-items:center;row-gap:10px}
+ .logo{--lh:42px;justify-self:center}
+ .tabs{width:100%;gap:7px;padding:13px 8px 11px}.tabs a{flex:auto;font-size:16px}.tabs a>span{height:48px;padding:0 6px 6px}
+ .ctl{gap:6px;grid-row:auto}.ctl .tog,.ctl .vol{font-size:13px;padding:0 9px;min-height:44px}.ctl .vol input{width:58px}
+ #kw{top:196px;--fs:calc(23vw*var(--bigs))}
+ .board{transform:perspective(1100px) rotateX(24deg);margin-top:110px;padding:8px;border-radius:14px}
+ .mat{width:calc(100% - 20px)}
+ [data-view=keys] .panel{margin-top:34px}
+ .seg label,:root:not([data-view=keys]) .seg label{padding:10px 6px;justify-items:center;grid-template-columns:1fr}.seg label b,:root:not([data-view=keys]) .seg label b{grid-row:1;width:34px;height:34px}.nm{grid-row:2}.wv{grid-column:1;grid-row:3;height:22px}.seg .nm.nm.nm{font-size:clamp(16px,4.7vw,22px)}
+ footer{padding:10px 16px;justify-content:center;text-align:center;font-size:13px}
+ .tt>.tt-box{padding:14px 16px}.tt,.rpg{margin:14px auto}.tt-foot{margin-bottom:10px}
+ .nudge{width:max-content;max-width:calc(100vw - 24px);bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){#kw span{animation:none}.cap,.tabs a>span{transition:none}}
+/* --- round 2 --- */
+:root{--sh:color-mix(in srgb,var(--bg),#000 45%);--panel:color-mix(in srgb,var(--bg),#fff 11%)}
+:root[data-sound=creamy]{--bigs:1.15;--sh:light-dark(#e79fb1,#260818);--panel:light-dark(#fffaf5,#6d2a4c)}:root[data-sound=poppy]{--bigs:.95}
+.tabs{box-shadow:0 5px 0 var(--sh)}.tt>.tt-box,.rpg-box{box-shadow:0 9px 0 var(--sh)}
+.ctl .tog,.tt-foot .tog{box-shadow:0 4px 0 var(--sh)}
+.rpg-box,.rpg-ultbtn,.tt-foot .tog,.rpg-row{background:var(--panel)}.rpg-box:focus-within{outline:4px solid var(--acc);outline-offset:-1px}
+.tt-foot .tog{color:var(--ink)}
+@keyframes up{from{transform:translateY(18%) scale(.96,.78)}}
+#kw span{animation-duration:.12s}
+@media(min-width:761px){
+ #kw{top:calc(100dvh*.105);--fs:calc(min(22vw,36dvh)*var(--bigs))}
+ .rpg:not(.tight) #mon,.rpg:not(.tight) #mon:has(.m-card){width:clamp(130px,25dvh,320px)}
+ .rpg{padding:4px 0}#rpg-note:empty{display:none}
+ .rpg .tt-foot{position:absolute;right:0;top:0;margin:0}
+}
+@media(min-width:1331px){.ctl{gap:8px}.ctl .tog,.ctl .vol{font-size:14px;padding:0 11px}.ctl .vol input{width:66px}.tabs a>span{padding:0 20px 6px}.tabs{gap:8px}}
+@media(max-width:760px){.seg label .nm{font-size:clamp(13px,3.9vw,20px)!important}#sw-creamy+label .nm,#sw-clacky+label .nm{font-size:clamp(17px,5vw,24px)!important}.rpg:not(.tight) #mon,.rpg:not(.tight) #mon:has(.m-card){width:min(24dvh,210px)}.lift{margin-top:110px}}
+.tt-top>.tt-redo{color:var(--ink)}
+:root[data-sound=poppy]{--sun:light-dark(#fff8d6,#ff4f7b)}
+@media(max-width:760px){.board{margin-top:62px}.lift{margin-top:62px}}
+:root[data-sound=poppy]{--word:light-dark(#cf0f47,#ffd84a)}
+@media(min-width:700px){.tt-kb.tt-live{width:min(860px,82%)}}
+@media(min-width:761px) and (max-width:1330px){
+ header{grid-template-columns:1fr auto;row-gap:12px}.logo{--lh:44px}.ctl{grid-column:1/-1;grid-row:2;justify-self:end!important}
+ .tabs a>span{padding:0 18px 6px}
+ #kw{top:158px;--fs:calc(min(20vw,27dvh)*var(--bigs))}
+}
+@media(min-width:761px) and (max-width:900px){.logo{--lh:36px}}
+/* switches under the caps are not drawn until the caps lift, so typing stays smooth */
+.board:not(.lift) :is(.sw,.st){visibility:hidden;transition:visibility 0s .25s}
+/* on the results screen the prompt sits in the page, so it never covers the missed-keys map */
+:root[data-view=typing-test] .nudge{position:static;translate:none;margin:14px auto}
 </style>
 </head>
 <body>
 <header>
-  <h1>Nifty Keys</h1>
+  <h1 class="logo"><span class="vh">Nifty Keys</span><svg class="lg-lock" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 100">
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="29"><path stroke="var(--logo-side,#a32c1b)" d="M21 63V21L71 71V29" transform="translate(2 12)"/><path stroke="var(--logo-side,#a32c1b)" d="M21 63V21L71 71V29" transform="translate(2 6)"/><path stroke="var(--logo-top,#ff5a3c)" d="M21 63V21L71 71V29" transform="translate(2 0)"/></g>
+<path fill="var(--logo-stem,#ffd84a)" d="M44.500 35.500h7v7h7v7h-7v7h-7v-7h-7v-7h7z"/>
+<path fill="var(--logo-word,currentColor)" d="M113.3 37.3H124.7L126.7 49.2V66H115.2V47.4ZM136.9 36.5Q141 36.5 143.9 38.1Q146.9 39.8 148.4 42.8Q150 45.8 150 49.9V66H138.5V51.6Q138.5 48.7 137 47.3Q135.6 45.8 132.8 45.8Q130.9 45.8 129.5 46.5Q128.1 47.3 127.4 48.8Q126.7 50.2 126.7 52.3L123.2 50.5Q123.8 45.9 125.8 42.8Q127.8 39.6 130.6 38.1Q133.5 36.5 136.9 36.5ZM153.7 36.8 159.4 38 165.1 36.8V66H153.7ZM159.4 34.9Q156.5 34.9 154.7 33.5Q152.9 32 152.9 29.5Q152.9 27 154.7 25.6Q156.5 24.2 159.4 24.2Q162.4 24.2 164.1 25.6Q165.9 27 165.9 29.5Q165.9 32 164.1 33.5Q162.4 34.9 159.4 34.9ZM190.5 35.1Q187.2 35.1 186.1 36.2Q184.9 37.2 184.9 39.5V66H173.5V40Q173.5 35.6 175.2 32.7Q177 29.7 180.5 28.2Q184 26.6 189.1 26.6Q191.3 26.6 193 26.9Q194.8 27.2 196.8 27.8V36.1Q195.3 35.6 193.7 35.3Q192.2 35.1 190.5 35.1ZM167.7 48.2V39.8H196.1V48.2ZM195.9 45.7V40.8L201.7 38.2L206.6 29.6H213.1V37.3H224.8V45.7H213.1V52.9Q213.1 55.8 214.3 57Q215.4 58.2 218.7 58.2Q220.7 58.2 222.3 57.9Q223.9 57.6 225.3 57.1V65.5Q223.6 66 221.2 66.4Q218.7 66.9 216.1 66.9Q211.2 66.9 208 65.4Q204.8 63.9 203.2 61.1Q201.7 58.3 201.7 54.4V45.7ZM238.2 75.1Q234.9 75.1 232.3 74.3Q229.7 73.5 227.2 71.6V63.9Q229.7 65.5 231.9 66.1Q234 66.8 236.6 66.8Q238.7 66.8 240.2 65.9Q241.8 65.1 242.8 62.6L253.2 37.3H265.4L251.9 66.1Q250.4 69.5 248.2 71.4Q245.9 73.4 243.4 74.3Q240.8 75.1 238.2 75.1ZM237.6 62.7 225.8 37.3H238.4L248.6 62.7ZM289 57 285.9 56 301 37.3H312.8L287.7 66H277.6V27.5H289ZM292.8 52.1 301.6 46.3 313.5 66H300.7ZM331.6 66.9Q326.4 66.9 322.2 64.9Q318.1 63 315.7 59.6Q313.3 56.1 313.3 51.6Q313.3 47 315.6 43.7Q317.9 40.3 321.9 38.4Q325.9 36.5 331 36.5Q336.2 36.5 339.9 38.7Q343.6 41 345.6 45.1Q347.5 49.2 347.5 54.8H322.6V48.2H341L337.6 50.5Q337.4 48.5 336.6 47.2Q335.8 45.8 334.5 45.1Q333.1 44.4 331.3 44.4Q329.3 44.4 327.8 45.2Q326.4 46 325.6 47.4Q324.8 48.8 324.8 50.6Q324.8 53.2 326 55Q327.1 56.7 329.4 57.6Q331.7 58.6 335.1 58.6Q338.2 58.6 341.3 57.8Q344.3 57 346.8 55.6V62.7Q343.7 64.7 340 65.8Q336.2 66.9 331.6 66.9ZM360.6 75.1Q357.3 75.1 354.7 74.3Q352.1 73.5 349.6 71.6V63.9Q352.1 65.5 354.3 66.1Q356.4 66.8 359 66.8Q361.1 66.8 362.6 65.9Q364.2 65.1 365.2 62.6L375.6 37.3H387.8L374.3 66.1Q372.8 69.5 370.6 71.4Q368.3 73.4 365.8 74.3Q363.2 75.1 360.6 75.1ZM360 62.7 348.2 37.3H360.8L371 62.7ZM423.4 56.4Q423.4 59.9 421.3 62.2Q419.2 64.5 415.3 65.7Q411.4 66.9 406.1 66.9Q400.7 66.9 396.5 65.5Q392.4 64.2 390.1 61.9Q387.7 59.5 387.6 56.4H399.2Q399.6 57.4 400.5 58.1Q401.5 58.8 403 59.1Q404.5 59.5 406.7 59.5Q409.4 59.5 410.8 59Q412.2 58.5 412.2 57.6Q412.2 56.7 411.1 56.3Q410 55.9 407.4 55.7L402.5 55.4Q397.2 55 394.1 53.9Q391 52.8 389.7 50.8Q388.4 48.9 388.4 46.4Q388.4 43 390.5 40.8Q392.6 38.7 396.3 37.6Q400.1 36.5 405.1 36.5Q410 36.5 413.9 37.7Q417.7 39 420.1 41.2Q422.4 43.5 422.8 46.5H411.1Q410.9 45.6 410.1 44.9Q409.3 44.3 408 43.9Q406.6 43.5 404.6 43.5Q402 43.5 400.8 43.9Q399.6 44.4 399.6 45.3Q399.6 46.1 400.3 46.5Q401.1 46.9 403.3 47L409.7 47.5Q414.9 47.8 417.9 48.9Q420.9 50.1 422.1 51.9Q423.4 53.8 423.4 56.4Z"/>
+</svg></h1>
   <nav class="tabs" role="tablist" aria-label="View"><a href="#keys" role="tab" id="tab-keys" aria-controls="view-keys" aria-selected="true">Keys</a><a href="#typing-test" role="tab" id="tab-typing-test" aria-controls="tt" aria-selected="false" tabindex="-1">Typing test</a><a href="#monster" role="tab" id="tab-monster" aria-controls="rpg" aria-selected="false" tabindex="-1">Monster</a></nav>
   <p id="tag">Click, tap or type any key</p>
 </header>
@@ -1740,6 +1932,76 @@ if(shown())connect(); /* reads only; nothing is written until Save is pressed */
 }
 }
 audio(); /* unpack the sounds up front so the first press uses them */
+}
+</script>
+<script>
+{
+/* presses are read from the class the page already puts on a key, so the sound and input code stay untouched */
+const $=s=>document.querySelector(s),root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)');
+const ctl=document.createElement('div');ctl.className='ctl';ctl.append($('#lift'),$('#kw-tog'),$('label.vol'));$('header').append(ctl);
+const pressFns=[],paintFns=[];
+const onPress=f=>pressFns.push(f),onPaint=f=>paintFns.push(f);
+const watch=(el,cls)=>new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(!t.dataset?.k||!t.classList.contains(cls)||(' '+m.oldValue+' ').includes(' '+cls+' '))continue;
+  const r=t.getBoundingClientRect();if(r.width)pressFns.forEach(f=>f({k:t.dataset.k,el:t,x:r.left+r.width/2,y:r.top+r.height/2}))}}).observe(el,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
+watch($('#grid'),'down');watch($('#tt-live'),'on');
+/* a landed hit in the monster game shakes the world too */
+{const mon=$('#mon');new MutationObserver(ms=>{if(mon.classList.contains('hit')&&ms.some(m=>!(m.oldValue||'').includes('hit'))){const r=mon.getBoundingClientRect();pressFns.forEach(f=>f({k:'',el:mon,x:r.left+r.width/2,y:r.top+r.height/2,big:true}))}}).observe(mon,{attributes:true,attributeOldValue:true,attributeFilter:['class']})}
+/* canvas colours: resolve light-dark() variables through a hidden element */
+const probe=document.createElement('i');probe.className='probe';document.body.append(probe);
+const col=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+/* the picked switch's own recording, as numbers, taken from the card that draws it */
+const waveData=()=>{const d=$('#seg input:checked+label .wv path')?.getAttribute('d')||'';return[...d.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(m=>(20-m[2])/18)};
+const repaint=()=>paintFns.forEach(f=>f());
+new MutationObserver(repaint).observe(root,{attributes:true,attributeFilter:['data-sound','data-view','data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repaint);
+addEventListener('resize',repaint);
+document.fonts?.ready.then(repaint);
+/* one loop, asleep whenever nothing moves */
+const loop=step=>{let on=0,last=0;const f=t=>{const dt=Math.min(.034,Math.max(0,t-last)/1000||.016);last=t;on=step(dt,t)?requestAnimationFrame(f):0};return()=>{if(!on){last=performance.now();on=requestAnimationFrame(f)}}};
+const fit=(c)=>{const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,w,h]};
+const canvas=id=>{const c=document.createElement('canvas');c.id=id;c.setAttribute('aria-hidden','true');document.body.prepend(c);return c};
+
+/* A. Keyscape. Two canvases: sky and far range behind the big word, near range and ground in front of it */
+document.querySelectorAll('.tabs a').forEach(a=>{const s=document.createElement('span'),e=document.createElement('em');e.append(...a.childNodes);s.append(e);a.append(s)});
+const front=canvas('fx2'),back=canvas('fx'),N=120,H=new Float32Array(N+1),V=new Float32Array(N+1),BIG=new Set(['Space','Enter','Backspace']);
+let C={},rings=[],shape='thocky';
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const rise=(x,w)=>{const p=Math.max(0,Math.min(N-1e-3,x/w*N)),i=p|0;return H[i]+(H[i+1]-H[i])*(p-i)};
+/* one range of hills in the shape of the current switch */
+function range(g,w,base,amp,step,seed,c,cs,k){
+  const L=x=>rise(x,w)*k;
+  if(shape==='thocky'){for(let pass=0;pass<2;pass++)for(let i=-1,x;(x=i*step)<w+step;i++){const r=rnd(i+seed);if((i&1)!==pass)continue;const px=x+step/2+(r-.5)*step*.4,py=base-amp*(.45+.55*r)-L(px),bw=step*(.8+r*.5);
+      g.fillStyle=c;g.beginPath();g.moveTo(px-bw,base+40);g.lineTo(px,py);g.lineTo(px+bw,base+40);g.fill();
+      g.fillStyle=cs;g.beginPath();g.moveTo(px,py);g.lineTo(px+bw,base+40);g.lineTo(px+bw*.12,base+40);g.lineTo(px-bw*.1,py+(base-py)*.55);g.lineTo(px+bw*.1,py+(base-py)*.38);g.fill()}}
+  else if(shape==='creamy'){for(let pass=0;pass<2;pass++)for(let i=-1,x;(x=i*step)<w+step;i++){if((i&1)!==pass)continue;const r=rnd(i+seed),R=step*(.62+r*.34),py=base-amp*(.3+.7*r)+R-L(x);
+      g.fillStyle=pass?c:cs;g.beginPath();g.arc(x,py,R,Math.PI,0);g.lineTo(x+R,base+60);g.lineTo(x-R,base+60);g.fill();
+      g.strokeStyle=pass?cs:c;g.lineWidth=R*.07;g.lineCap='round';g.beginPath();g.arc(x,py,R*.74,Math.PI*1.12,Math.PI*1.38);g.stroke()}}
+  else if(shape==='poppy'){const q=step/4,b=q*2;for(let i=0,x;(x=i*b)<w;i++){const r=rnd((i>>1)+seed),top=Math.round((amp*(.25+.75*r)+L(x))/q)*q;g.fillStyle=i&1?cs:c;g.fillRect(x,base-top,b+.6,top+60);
+      if(rnd(i*3+seed)>.45){g.fillStyle=i&1?c:cs;for(let y=q,n=0;y<top-q;y+=q*2,n++)if(rnd(i*7+n+seed)>.5)g.fillRect(x+q*.5,base-top+y,q,q*.8)}}}
+  else for(let i=-1,x;(x=i*step*.55)<w+step;i++){const r=rnd(i+seed),bw=step*(.34+r*.2),t=base-amp*(.25+.85*r)-L(x+bw/2),s=(r-.5)*bw;
+      g.fillStyle=c;g.beginPath();g.moveTo(x,base+60);g.lineTo(x+bw*.12,t+bw*.7);g.lineTo(x+bw*.5+s*.4,t);g.lineTo(x+bw*.5,base+60);g.fill();
+      g.fillStyle=cs;g.beginPath();g.moveTo(x+bw*.5,base+60);g.lineTo(x+bw*.5+s*.4,t);g.lineTo(x+bw,t+bw*.9);g.lineTo(x+bw*1.06,base+60);g.fill()}
+}
+const horizon=(w,h)=>root.dataset.view==='keys'?(w<760?318:h*.52):h*(w<760?.5:.6);
+function sky(){const[g,w,h]=fit(back),y=horizon(w,h),big=w>=760,l=g.createLinearGradient(0,0,0,y);l.addColorStop(0,C.sky);l.addColorStop(1,C.sky2);g.fillStyle=l;g.fillRect(0,0,w,h);
+  const R=big?h*.3:w*.36,sx=w*.79,sy=y*.62;g.fillStyle=C.sun;
+  if(shape==='poppy'){const q=R/7;for(let a=-7;a<7;a++)for(let b=-7;b<7;b++)if(Math.hypot(a+.5,b+.5)<7.1)g.fillRect(sx+a*q,sy+b*q,q+.6,q+.6)}else{g.beginPath();g.arc(sx,sy,R,0,7);g.fill()}
+  range(g,w,y+10,big?h*.16:80,big?150:80,3,C.h1,C.h1s,.75)}
+function land(t){const[g,w,h]=fit(front),y=horizon(w,h),big=w>=760;g.clearRect(0,0,w,h);
+  range(g,w,y+6,big?h*.085:46,big?96:52,41,C.h2,C.h2s,.55);
+  g.fillStyle=C.ground;g.fillRect(0,y+4,w,h);
+  /* shockwaves run along the ground until they reach the hills */
+  g.save();g.beginPath();g.rect(0,y+4,w,h);g.clip();g.strokeStyle=C.ring;
+  for(const r of rings){const a=(t-r.t)/r.d;if(a<0||a>1)continue;const e=1-(1-a)**2;g.globalAlpha=(1-a)*.85;g.lineWidth=(1-a)*(r.big?16:9)+1;g.beginPath();g.ellipse(r.x,r.y,w*.62*e+20,w*.26*e+8,0,0,7);g.stroke()}
+  g.restore()}
+const wake=loop((dt,t)=>{let e=0;const n=3,d=dt/n;for(let s=0;s<n;s++){for(let i=0;i<=N;i++){const a=H[Math.max(0,i-1)],b=H[Math.min(N,i+1)];V[i]+=((a+b-2*H[i])*2600-H[i]*70-V[i]*3.4)*d}for(let i=0;i<=N;i++){H[i]+=V[i]*d;e=Math.max(e,Math.abs(H[i]),Math.abs(V[i])*.05)}}
+  rings=rings.filter(r=>t-r.t<r.d);if(e<=.5&&!rings.length){H.fill(0);V.fill(0)}sky();land(t);return e>.5||rings.length});
+onPress(p=>{if(still.matches)return;const w=innerWidth,m=p.big?1.7:BIG.has(p.k)?1.5:1,amp=(w<760?46:innerHeight*.15)*m,c=p.x/w*N;
+  for(let i=0;i<=N;i++)H[i]+=amp*Math.exp(-((i-c)**2)/14)*(H[i]>amp?.25:1);
+  rings.push({x:p.x,y:p.y,t:performance.now(),d:900,big:m>1});if(rings.length>8)rings.shift();wake()});
+onPaint(()=>{shape=root.dataset.sound;for(const n of['sky','sky2','sun','h1','h1s','h2','h2s','ground','ring'])C[n]=col('--'+n);sky();land(performance.now())});
+repaint();
+
 }
 </script>
 </body>

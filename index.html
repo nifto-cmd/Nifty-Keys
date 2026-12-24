@@ -83,10 +83,8 @@ main>div{width:100%}
 .cap em,.sym,.gl,.px,.el{display:none}
 :root[data-sound=thocky] .cap em,:root[data-sound=thocky] .sym,:root[data-sound=thocky] .el,:root[data-sound=poppy] .px,:root[data-sound=clacky] .gl{display:block}
 @container (max-width:560px){:root[data-sound] .cap em{display:none}}/* sub-legends would be unreadable on a small board */
-.key.down .cap{transform:translateY(calc(var(--u)*-.015));box-shadow:0 1px 0 0 var(--edge),0 2px 3px #0005}
 .key.down .stem{transform:scale(.9)}
-.lift .cap{transform:translateY(-46px) scale(.96);opacity:0;pointer-events:none}
-.lift .key.down .cap{transform:translateY(-46px) scale(.96)}
+.lift .cap{pointer-events:none}
 .panel{display:flex;flex-wrap:wrap;gap:14px 16px;justify-content:center;align-items:center;margin:14px auto 0;max-width:var(--page)}
 .seg{flex:1 0 100%;max-width:var(--page);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
@@ -150,7 +148,6 @@ footer{padding-bottom:16px;color:var(--soft);font-size:14px}.cred a{color:inheri
 :root:not([data-view=keys]) :is(#kw,#kw-tog){display:none}
 .grid .key{touch-action:none}/* a drag that starts on a key strums instead of scrolling; the case edge and the rest of the page still scroll */
 .wave .cap{animation:kw-dip .4s ease-in-out var(--d,0ms)}
-@keyframes kw-dip{45%{transform:translateY(calc(var(--u)*-.015))}}
 .nudge{display:flex;align-items:center;gap:2px;width:fit-content;max-width:100%;margin:18px auto 0;padding:0 2px 0 18px;border-radius:999px;background:var(--pill)}
 .nudge[hidden]{display:none}
 .nudge a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
@@ -178,17 +175,11 @@ footer{padding-bottom:16px;color:var(--soft);font-size:14px}.cred a{color:inheri
 .tt-w.err{text-decoration:underline 2px var(--bad);text-underline-offset:.25em}
 .tt-w .ok{color:var(--ink)}.tt-w .no{color:var(--bad)}.tt-w .x{color:var(--bad);opacity:.7}
 .tt-caret{position:absolute;left:0;top:0;width:2px;border-radius:1px;background:var(--acc);transition:left 70ms linear,top 70ms linear;animation:tt-blink 1s steps(1) infinite}
-.tt.run .tt-caret{animation:none}
+.tt.run .tt-caret{animation:none;transition:none}/* a gliding caret trails two or three letters behind a fast typist */
 @keyframes tt-blink{50%{opacity:0}}
 .tt-msg{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-weight:500;pointer-events:none}
 .tt:not(.focus) .tt-view{opacity:.3}.tt:not(.focus) .tt-caret,.tt.focus .tt-msg{display:none}
 .tt.done .tt-box,.tt.done .tt-live{display:none}
-.tt-kb.tt-live span{background:var(--cap);color:var(--legend)}.tt-kb.tt-live span.on{background:var(--acc);color:var(--chipInk)}
-/* the live board: the same mini keyboard as the missed-key map, in the theme's cap colours; each typed key dips and lights */
-.tt-kb.tt-live{margin-top:14px}@media(min-width:700px){.tt-kb.tt-live{width:min(600px,100%);gap:4px}.tt-kb.tt-live div{gap:4px}.tt-kb.tt-live span{height:32px;font-size:13px;border-radius:6px}}
-.tt-live span{background:var(--cap);color:var(--legend);box-shadow:0 2px 0 var(--capSide);transition:background-color .18s ease-out,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease-out}
-.tt-live span.on{background:var(--chip);color:var(--chipInk);transform:translateY(2px);box-shadow:0 0 0 var(--capSide);transition:none}
-@media(prefers-reduced-motion:reduce){.tt-live span,.tt-live span.on{transform:none;transition:none}}
 .tt-res{text-align:center;padding:4px 0 8px;outline:none}
 .tt-up{margin:0 0 4px;font-size:clamp(22px,5vw,30px);line-height:1.2;color:var(--ink);animation:tt-up .5s cubic-bezier(.2,.8,.2,1.2)}
 @keyframes tt-up{from{transform:translateY(10px) scale(.92);opacity:0}}
@@ -285,8 +276,7 @@ footer{padding-bottom:16px;color:var(--soft);font-size:14px}.cred a{color:inheri
 .rpg.charging .rpg-word{font-weight:700;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 55%,transparent)}
 .rpg.charging .rpg-word .ok{color:var(--ink)}
 .rpg.finisher .rpg-word{text-shadow:0 0 14px #ffb300}
-.rpg.cine #rpg-arena,.rpg.cine .rpg-box{position:relative;z-index:6;background:var(--bg);border-radius:20px}
-.rpg.cine #rpg-arena{padding:6px 8px}
+.rpg.cine :is(#rpg-arena,.rpg-box,.rpg-row){position:relative;z-index:6}
 #rpg-cine i{position:fixed;inset:0;pointer-events:none}
 .c-dim{z-index:4;background:radial-gradient(ellipse at 50% 45%,#12061f66 20%,#0b0314e6 85%);animation:rpg-close .45s ease-out}
 .c-lines{z-index:4;background:repeating-conic-gradient(from 0deg at 50% 45%,#fff0 0 4deg,#ffffff8c 4.4deg,#fff0 5deg 11deg);-webkit-mask:radial-gradient(ellipse at 50% 45%,transparent 30%,#000 75%);mask:radial-gradient(ellipse at 50% 45%,transparent 30%,#000 75%);animation:rpg-lines .24s steps(3) infinite}
@@ -407,7 +397,6 @@ footer{padding-bottom:16px;color:var(--soft);font-size:14px}.cred a{color:inheri
 .probe{position:absolute;visibility:hidden}
 .seg label:not(:hover) .wv{opacity:1}
 .tog{white-space:nowrap}
-.tt-kb.tt-live span.on{background:var(--chip);color:var(--chipInk)}
 .tt-redo{background:var(--bg)}
 
 /* A. Keyscape: the board is a huge 3D object at the front of a landscape; key presses move the hills */
@@ -457,7 +446,7 @@ header .ctl{justify-self:end}
 .ctl .tog[aria-pressed=true]{background:var(--chip);color:var(--chipInk)}
 .ctl .vol{padding:0 14px;border-radius:10px;font-size:15px}.ctl .vol input{width:84px}
 /* what you type stands on the horizon, as big as the hills */
-#kw{position:fixed;z-index:1;left:0;right:0;top:calc(100dvh*.1);--fs:calc(min(24vw,39dvh)*var(--bigs));height:calc(var(--fs)*1.12);margin:0;padding:0 2vw;font:var(--bigw) var(--fs)/1.12 var(--big);color:var(--word);letter-spacing:-.02em}
+#kw{position:fixed;z-index:1;left:0;right:0;top:calc(100dvh*.1);--fs:calc(min(24vw,39dvh)*var(--bigs));height:calc(var(--fs)*1.12);margin:0;padding:0 2vw;font:var(--bigw) calc(var(--fs)*var(--k,1))/calc(var(--fs)*1.12) var(--big);color:var(--word);letter-spacing:-.02em}
 :root[data-sound] #kw{text-shadow:calc(var(--fs)*.022) calc(var(--fs)*.03) 0 var(--wordSh)}
 #kw:empty::before{content:var(--nm);font:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:inherit}
 #kw span{animation:up .16s cubic-bezier(.2,.9,.3,1.25)}
@@ -469,19 +458,18 @@ main>div{flex:1;display:flex;flex-direction:column}
 .board{position:relative;z-index:3;transform:perspective(1500px) rotateX(44deg);transform-origin:50% 100%;transform-style:preserve-3d;margin-top:-20px;background:linear-gradient(180deg,var(--case),var(--caseHi));box-shadow:0 0 0 2px #ffffff18 inset,0 0 70px 26px #0007;border-radius:20px}
 /* case front */
 .board::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 12px);height:34px;border-radius:0 0 18px 18px;background:linear-gradient(var(--caseHi),color-mix(in srgb,var(--case),#000 45%));transform-origin:top;transform:translateZ(-1px) rotateX(-62deg)}
-.grid,.key,.cap{transform-style:preserve-3d}
-.key{--z:calc(var(--u)*.34)}
-.cap{transform:translateZ(var(--z));background:var(--capSide);box-shadow:none;border-radius:calc(var(--u)*.1);transition:transform 60ms cubic-bezier(.2,.8,.3,1.2),opacity .25s}
+/* The board is the only 3D object. A cap standing --rise above a tilted plate looks the same as one slid that far up it with its front
+   wall drawn below, so caps are plain 2D boxes: 61 fewer 3D layers, and about twice the frames per second while typing */
+.key{--rise:calc(var(--u)*.33)}
+.cap{transform:translateY(calc(var(--rise)*-1));background:var(--capSide);box-shadow:none;border-radius:calc(var(--u)*.1);transition:transform 60ms cubic-bezier(.2,.8,.3,1.2),opacity .25s}
 .cap i{left:6%;right:6%;top:3%;bottom:9%}
-.cap::before{content:'';position:absolute;left:1px;right:1px;top:calc(100% - 3px);height:var(--z);background:linear-gradient(var(--capSide),color-mix(in srgb,var(--capSide),#000 42%));transform-origin:top;transform:rotateX(-78deg);border-radius:0 0 6px 6px}
-.key.down .cap{transform:translateZ(calc(var(--z)*.28));box-shadow:none}
+.cap::before{content:'';position:absolute;left:1px;right:1px;top:calc(100% - var(--u)*.1);height:calc(var(--rise) + var(--u)*.1);background:linear-gradient(var(--capSide) 15%,color-mix(in srgb,var(--capSide),#000 45%));transform-origin:top;transition:transform 60ms;border-radius:0 0 calc(var(--u)*.1) calc(var(--u)*.1)}
+.key.down .cap{transform:translateY(calc(var(--rise)*-.28));box-shadow:none}.key.down .cap::before{transform:scaleY(.4)}
 .key.down .cap i{background:color-mix(in srgb,var(--cap),#fff 45%)}
 .key:focus-visible .cap{outline:3px solid var(--acc)}
 /* lifted: bare switches stand on the plate */
-.lift .cap,.lift .key.down .cap{transform:translateZ(calc(var(--u)*2.4));opacity:0}
-.lift .sw{transform:translateZ(calc(var(--u)*.1))}.lift .st{transform:translateZ(calc(var(--u)*.05))}
-.lift .key.down .sw{transform:translateZ(0)}
-@keyframes kw-dip{0%,100%{transform:translateZ(var(--z))}45%{transform:translateZ(calc(var(--z)*.2))}}
+.lift .cap,.lift .key.down .cap{transform:translateY(calc(var(--u)*-2.4));opacity:0}
+@keyframes kw-dip{0%,100%{transform:translateY(calc(var(--rise)*-1))}45%{transform:translateY(calc(var(--rise)*-.2))}}
 .panel{position:relative;z-index:4;display:block;max-width:none;width:100%;margin:0;background:var(--ground);color:var(--gInk)}
 [data-view=keys] .panel{margin-top:44px}
 /* sounds: one strip cut into the ground, edge to edge */
@@ -513,7 +501,6 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
 .tt-w{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .tt:not(.focus) .tt-view{opacity:.22}
 .tt-msg span{background:var(--chip);color:var(--chipInk);font-weight:600;box-shadow:none}
-@media(min-width:700px){.tt-kb.tt-live{width:min(860px,100%);margin-top:26px;transform:perspective(900px) rotateX(38deg);transform-origin:50% 0;margin-bottom:-34px;padding:14px;border-radius:16px;background:var(--case);box-shadow:0 12px 0 color-mix(in srgb,var(--case),#000 50%)}.tt-kb.tt-live span{height:44px;font-size:17px;box-shadow:0 5px 0 var(--capSide)}}
 .tt-foot .tog{background:var(--bg);color:var(--ink);box-shadow:0 4px 0 color-mix(in srgb,var(--bg),#000 45%)}
 .tt-hint{color:var(--gInk)}.tt-foot{position:relative}
 .tt.done{background:var(--bg);border-radius:22px;padding:16px 30px}.tt.done .tt-top{display:none}
@@ -532,15 +519,14 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
 #rpg-over{background:var(--bg);border-radius:20px;padding:20px 30px;margin-top:10px}
 .rpg .tt-foot{margin-top:10px}
 @media(max-width:1330px){.seg small{display:none}.seg label b{width:44px;height:44px}}
-@media(max-width:1180px){header{grid-template-columns:1fr auto;row-gap:14px}.ctl{grid-column:1/-1;grid-row:2;justify-self:center!important}.seg label{padding:12px 16px}}
-@media(min-width:1181px) and (max-width:1330px){.logo{--lh:44px}.ctl .vol input{width:60px}.ctl .tog{padding:0 10px}.tabs a>span{padding:0 16px 6px}}
+@media(max-width:1180px){.seg label{padding:12px 16px}}
 @media(max-width:760px){
  :root{--page:100vw}
  header{padding:12px 12px 0;grid-template-columns:1fr;justify-items:center;row-gap:10px}
  .logo{--lh:42px;justify-self:center}
  .tabs{width:100%;gap:7px;padding:13px 8px 11px}.tabs a{flex:auto;font-size:16px}.tabs a>span{height:48px;padding:0 6px 6px}
  .ctl{gap:6px;grid-row:auto}.ctl .tog,.ctl .vol{font-size:13px;padding:0 9px;min-height:44px}.ctl .vol input{width:58px}
- #kw{top:196px;--fs:calc(23vw*var(--bigs))}
+ #kw{top:196px;--fs:calc(21.5vw*var(--bigs))}
  .board{transform:perspective(1100px) rotateX(24deg);margin-top:110px;padding:8px;border-radius:14px}
  .mat{width:calc(100% - 20px)}
  [data-view=keys] .panel{margin-top:34px}
@@ -562,7 +548,7 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
 @media(min-width:761px){
  #kw{top:calc(100dvh*.105);--fs:calc(min(22vw,36dvh)*var(--bigs))}
  .rpg:not(.tight) #mon,.rpg:not(.tight) #mon:has(.m-card){width:clamp(130px,25dvh,320px)}
- .rpg{padding:4px 0}#rpg-note:empty{display:none}
+ .rpg{padding:4px 0}
  .rpg .tt-foot{position:absolute;right:0;top:0;margin:0}
 }
 @media(min-width:1331px){.ctl{gap:8px}.ctl .tog,.ctl .vol{font-size:14px;padding:0 11px}.ctl .vol input{width:66px}.tabs a>span{padding:0 20px 6px}.tabs{gap:8px}}
@@ -571,13 +557,17 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
 :root[data-sound=poppy]{--sun:light-dark(#fff8d6,#ff4f7b)}
 @media(max-width:760px){.board{margin-top:62px}.lift{margin-top:62px}}
 :root[data-sound=poppy]{--word:light-dark(#cf0f47,#ffd84a)}
-@media(min-width:700px){.tt-kb.tt-live{width:min(860px,82%)}}
-@media(min-width:761px) and (max-width:1330px){
- header{grid-template-columns:1fr auto;row-gap:12px}.logo{--lh:44px}.ctl{grid-column:1/-1;grid-row:2;justify-self:end!important}
+@media(min-width:1001px) and (max-width:1330px){
+ header{grid-template-columns:auto auto auto;justify-content:space-between;padding:14px 24px 0}.logo{--lh:clamp(36px,3.6vw,46px)}
+ .tabs{gap:7px}.tabs a{font-size:16px}.tabs a>span{padding:0 clamp(12px,1.4vw,18px) 6px;height:50px}
+ .ctl{gap:6px}.ctl .tog,.ctl .vol{font-size:13px;padding:0 9px}.ctl .vol input{width:56px}
+ #kw{top:92px;--fs:calc(min(19vw,29dvh)*var(--bigs))}
+}
+@media(min-width:761px) and (max-width:1000px){
+ header{grid-template-columns:1fr auto;row-gap:12px}.logo{--lh:36px}.ctl{grid-column:1/-1;grid-row:2;justify-self:end!important}
  .tabs a>span{padding:0 18px 6px}
  #kw{top:158px;--fs:calc(min(20vw,27dvh)*var(--bigs))}
 }
-@media(min-width:761px) and (max-width:900px){.logo{--lh:36px}}
 /* switches under the caps are not drawn until the caps lift, so typing stays smooth */
 .board:not(.lift) :is(.sw,.st){visibility:hidden;transition:visibility 0s .25s}
 /* on the results screen the prompt sits in the page, so it never covers the missed-keys map */
@@ -602,6 +592,60 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
 @media(max-width:760px){.ctl{max-width:100%}.ctl:has(#lift[aria-pressed=true]) :is(.tog,.vol){padding:0 7px;gap:6px;font-size:12.5px}.ctl:has(#lift[aria-pressed=true]) .vol input{width:44px}}
 /* phones held sideways have no room for the word */
 @media(max-height:520px) and (min-width:761px){#kw{display:none}}
+/* the first thing to do is written on the space bar until a key goes down */
+.cue{display:none}
+.board:not(.used) .cue{position:absolute;inset:0;display:grid;place-items:center;font:600 max(11px,calc(var(--u)*.25))/1 Lexend,system-ui,sans-serif;white-space:nowrap;color:var(--legend);transform:scaleY(1.2)}
+.cue::before{content:'Press any key'}@media(pointer:coarse){.cue::before{content:'Tap any key'}}
+.board:not(.used) .el{visibility:hidden}
+/* typing test: the same board, sized so the clock, the words and every row fit the window */
+.tt-live{width:min(100%,900px,max(520px,calc((100dvh - 480px)*2.75)));margin:0 auto;padding-bottom:20px}
+.tt-live .board{margin-top:-7%}
+.tt:not(.done) :is(#tt-again,#tt-hint),.tt.run .tt-foot{display:none}
+.tt:not(.done) .tt-foot{position:absolute;right:6px;top:0;margin:0}
+.tt-redo kbd{font:600 12px Lexend,system-ui,sans-serif;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--ink) 16%,transparent)}@media(pointer:coarse){.tt-redo kbd{display:none}}
+/* endings sit on a panel that stands clear of the ground */
+.tt.done,#rpg-over{background:var(--panel);box-shadow:0 9px 0 var(--sh)}
+.tt.done .tt-foot .tog{background:color-mix(in srgb,var(--ink) 13%,var(--panel))}.tt.done #tt-again{background:var(--chip);color:var(--chipInk)}
+@media(min-width:900px){
+ .tt.done{width:min(1060px,calc(100vw - 48px));padding:22px 36px}
+ .tt-res:not([hidden]){display:grid;grid-template-columns:minmax(330px,.9fr) 1fr;gap:12px 44px;align-items:center}
+ .tt.done .tt-big b{font-size:clamp(100px,21dvh,168px)}
+ .tt.done .tt-big{flex-wrap:wrap;column-gap:8px}:root[data-sound=clacky] .tt.done .tt-big b,:root[data-sound=creamy] .tt.done .tt-big b{font-size:clamp(110px,24dvh,200px)}
+ .tt.done .tt-stats{gap:8px 26px}.tt-graph{margin-top:4px}.tt-more .tt-kb{margin-top:12px}
+}
+/* boss charge: the warning owns the screen, so the page behind it steps back */
+.rpg.cine{z-index:6}
+header{transition:opacity .15s}:root:has(.rpg.cine) header{opacity:.1}
+#rpg-cine-sub{font-size:clamp(18px,5vw,28px);padding:4px 18px;margin-top:10px}
+.rpg.tight .c-text{top:2px;font-size:clamp(16px,5vw,22px)}.rpg.tight #rpg-cine-sub{font-size:16px;margin-top:3px}.rpg.tight.cine .rpg-row{visibility:hidden}
+:root[data-sound=creamy] .rpg-word{font-family:"Baloo 2",sans-serif;font-weight:700}
+.rpg-row{gap:2px 16px}
+/* victory: all ten beaten cards, fanned */
+#rpg-trophy{display:flex;justify-content:center;margin:-15px auto clamp(34px,6vw,58px);padding:0 6%}
+#rpg-trophy i{flex:0 0 15.5%;margin:0 -3%;transform:translateY(calc(var(--n)*var(--n)*2.2px)) rotate(calc(var(--n)*4deg));animation:trophy .45s cubic-bezier(.2,.9,.3,1.25) calc((var(--n) + 4.5)*70ms) backwards}
+#rpg-trophy svg{display:block;width:100%;overflow:visible}
+@keyframes trophy{from{opacity:0;transform:translateY(-60px) rotate(0)}}
+.rpg.won #rpg-end{font:var(--bigw) clamp(52px,11vw,112px)/1.05 var(--big);color:var(--acc)}
+.rpg.won .rpg-row{display:none}
+@media(prefers-reduced-motion:reduce){#rpg-trophy i{animation:none}header{transition:none}}
+@media(min-width:761px){.nudge{bottom:1px}.nudge a,.nudge button{min-height:36px;height:36px}:root[data-view=keys]:has(.nudge:not([hidden])) .alt{visibility:hidden}}
+@media(min-width:761px) and (max-height:800px){.rpg:not(.tight) #mon,.rpg:not(.tight) #mon:has(.m-card){width:20dvh}#mon.boss{margin-top:10px}.rpg.lost:not(.tight) #mon{width:16dvh}.rpg.over #rpg-hpt,#rpg-over .rpg-enterhint{display:none}#rpg-over{padding:14px 30px;margin-top:8px}#rpg-vsbest{margin-bottom:10px}#rpg-savemsg:empty{display:none}.rpg-word{font-size:clamp(38px,8.4dvh,72px)}.rpg-box{margin-top:18px;padding:10px 22px}}
+/* tablets held upright: a flatter, taller board with big keys, and the word standing right behind it */
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){
+ [data-view=keys] .board{transform:perspective(1300px) rotateX(24deg)}[data-view=keys] .grid{grid-auto-rows:calc(var(--u)*1.6)}[data-view=keys] .key{--rise:calc(var(--u)*.22)}
+ #kw{top:calc(var(--bt) - var(--fs)*1.2);--fs:calc(22vw*var(--bigs))}
+}
+@media(max-width:760px){
+ .key{--rise:calc(var(--u)*.2)}
+ /* away from Keys only the volume is left, so it shares the logo's row */
+ :root:not([data-view=keys]) header{grid-template-columns:1fr auto}:root:not([data-view=keys]) .logo{justify-self:start}
+ :root:not([data-view=keys]) .tabs{grid-column:1/-1;grid-row:2}:root:not([data-view=keys]) .ctl{grid-column:2;grid-row:1}
+ .tt-live{width:100%;padding-bottom:8px}.tt-live .board{margin-top:4px}.tt-live .grid{grid-auto-rows:calc(var(--u)*1.35)}
+ .rpg-row{width:auto;padding:7px 10px;gap:2px 12px;flex-wrap:nowrap;white-space:nowrap}.rpg-hearts{letter-spacing:0}
+ .rpg.lost:not(.tight) #mon{width:min(19dvh,170px)}#rpg-over{padding:16px 18px}#rpg-vsbest{margin-bottom:10px}#rpg-trophy{padding:0;margin-top:0}
+ .ctl .tog[aria-pressed]{gap:6px}
+}
+@media(max-width:380px){.ctl{gap:5px}.ctl .tog,.ctl .vol{font-size:12.5px;padding:0 7px}.ctl .vol input{width:46px}}
 </style>
 </head>
 <body>
@@ -619,19 +663,20 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
     <div class="mat"><div id="kw" aria-hidden="true"></div>
     <div class="board" id="view-keys" role="tabpanel" aria-labelledby="tab-keys"><div class="grid" id="grid"></div></div></div>
     <section class="tt" id="tt" role="tabpanel" aria-labelledby="tab-typing-test" hidden>
-      <div class="tt-top"><span class="tt-time" id="tt-time">20</span><button type="button" class="tt-redo" id="tt-redo" aria-label="Restart the test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Restart</button><span class="tt-best" id="tt-best"></span></div>
+      <div class="tt-top"><span class="tt-time" id="tt-time">20</span><button type="button" class="tt-redo" id="tt-redo" aria-label="Restart the test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Restart <kbd>Tab</kbd></button><span class="tt-best" id="tt-best"></span></div>
       <div class="tt-box">
         <div class="tt-view"><div class="tt-words" id="tt-words"></div></div>
         <input class="tt-in" id="tt-in" type="text" aria-label="Typing test: type the words shown" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
         <p class="tt-msg"><span>Click here or start typing</span></p>
       </div>
-      <div class="tt-kb tt-live" id="tt-live" aria-hidden="true"></div>
-      <div class="tt-res" id="tt-res" tabindex="-1" aria-labelledby="tt-up" hidden><h2 class="tt-up" id="tt-up">Time's up!</h2>
+      <div class="tt-live" id="tt-live" aria-hidden="true" inert></div>
+      <div class="tt-res" id="tt-res" tabindex="-1" aria-labelledby="tt-up" hidden><div class="tt-sum"><h2 class="tt-up" id="tt-up">Time's up!</h2>
         <div class="tt-big"><b id="tt-wpm">0</b><span>wpm</span><em id="tt-new"></em></div>
-        <dl class="tt-stats"><div><dt>accuracy</dt><dd id="tt-acc"></dd></div><div><dt>mistakes</dt><dd id="tt-chars"></dd></div><div><dt>speed with mistakes</dt><dd id="tt-raw"></dd></div></dl>
+        <dl class="tt-stats"><div><dt>accuracy</dt><dd id="tt-acc"></dd></div><div><dt>mistakes</dt><dd id="tt-chars"></dd></div><div><dt>speed with mistakes</dt><dd id="tt-raw"></dd></div></dl></div>
+        <div class="tt-more">
         <svg class="tt-graph" id="tt-graph" role="img"></svg>
         <div class="tt-kb" id="tt-kb" aria-hidden="true"></div>
-        <p class="tt-miss" id="tt-miss"></p><p class="tt-chalnote">A challenge link gives a friend these same words and your score to beat.</p>
+        <p class="tt-miss" id="tt-miss"></p><p class="tt-chalnote">A challenge link gives a friend these same words and your score to beat.</p></div>
       </div>
       <div class="tt-foot"><button class="tog" id="tt-again">Restart</button><button class="tog" id="tt-chal" hidden>Copy challenge link</button><button class="tog" id="tt-pacebtn" aria-pressed="false" hidden>Race your best</button><span class="tt-hint" id="tt-hint">or press Tab or Esc</span>
         <div class="tt-share" id="tt-share" hidden><input id="tt-link" type="text" readonly aria-label="Challenge link: copy it"></div></div>
@@ -645,7 +690,7 @@ footer{position:relative;z-index:4;padding:8px 32px;background:var(--ground);col
         <div class="rpg-bar" id="rpg-hpbar"><i id="rpg-hp"></i></div><p class="rpg-sm" id="rpg-hpt"></p>
         <div class="rpg-atkwrap"><div class="rpg-bar"><i id="rpg-atk"></i><b id="rpg-cut"></b></div><span id="rpg-pen" aria-hidden="true"></span></div><p class="rpg-sm" id="rpg-atkl">time for this word</p>
       </div>
-      <div id="rpg-over" hidden><h2 id="rpg-end">Game over</h2><p id="rpg-final"></p><p id="rpg-vsbest"></p>
+      <div id="rpg-over" hidden><div id="rpg-trophy" aria-hidden="true" hidden></div><h2 id="rpg-end">Game over</h2><p id="rpg-final"></p><p id="rpg-vsbest"></p>
         <div id="rpg-join" hidden>
           <label for="rpg-player">Add your name</label>
           <div class="rpg-namerow"><input id="rpg-player" type="text" maxlength="20" autocomplete="nickname" enterkeyhint="done"><button type="button" class="tog" id="rpg-save">Save</button></div>
@@ -767,7 +812,7 @@ const GLY={Escape:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circl
   Enter:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h5v-6h5V7h5V3"/></svg>',Backspace:GL,Backslash:GL};
 const SL={Tab:'⇥',CapsLock:'⇪',ShiftLeft:'⇧',ShiftRight:'⇧'};
 const esc1=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-grid.innerHTML=ROWS.flat().map(([c,l,w=1,t=''])=>`<button class="key${t==='m'||t==='a'?' mod':''}${t==='a'?' acc':''}${t==='s'?' sp':''}${/^(Digit|Minus$|Equal$)/.test(c)?' num':''}" id="key-${c}" data-k="${c}" tabindex="-1" style="--w:${w*4}" aria-label="${esc1(l||'Space')} key">${swSvg(c,w)}<span class="cap"><i>${SUB[c]?`<em>${SUB[c]}</em>`:''}${SYM[c]||''}${t==='a'?PX:''}${GLY[c]||''}${SL[c]?`<span class="sl">${SL[c]}</span>`:''}${t==='s'?EL:''}<b>${esc1(l)}</b></i></span></button>`).join('');
+grid.innerHTML=ROWS.flat().map(([c,l,w=1,t=''])=>`<button class="key${t==='m'||t==='a'?' mod':''}${t==='a'?' acc':''}${t==='s'?' sp':''}${/^(Digit|Minus$|Equal$)/.test(c)?' num':''}" id="key-${c}" data-k="${c}" tabindex="-1" style="--w:${w*4}" aria-label="${esc1(l||'Space')} key">${swSvg(c,w)}<span class="cap"><i>${SUB[c]?`<em>${SUB[c]}</em>`:''}${SYM[c]||''}${t==='a'?PX:''}${t==='s'?'<span class="cue"></span>':''}${GLY[c]||''}${SL[c]?`<span class="sl">${SL[c]}</span>`:''}${t==='s'?EL:''}<b>${esc1(l)}</b></i></span></button>`).join('');
 /* theme colours are registered so a sound change fades them over .4s; without support they just switch */
 try{'bg ink soft case caseHi well cap capSide edge legend sub acc chip chipInk pill wcap wside wlegend wsub mod modSide modLegend'.split(' ').forEach(n=>CSS.registerProperty({name:'--'+n,syntax:'<color>',inherits:true,initialValue:'transparent'}))}catch(e){}
 /* each card draws the first 40 ms of the recording it plays */
@@ -871,10 +916,10 @@ const countEl=document.getElementById('count');
 const held=new Set();
 /* press(k,ch): ch is the typed character for the words line (undefined: use the cap's legend, false: type nothing) */
 const capsOf=k=>grid.querySelectorAll(`[data-k="${k}"]`);
-function press(k,ch){if(held.has(k))return;held.add(k);capsOf(k).forEach(b=>b.classList.add('down'));sound(k,true);countEl.textContent=++count;kwType(k,ch);if(count===30)nudge('keys')}
+function press(k,ch){if(held.has(k))return;held.add(k);capsOf(k).forEach(b=>b.classList.add('down'));board.classList.add('used');sound(k,true);countEl.textContent=++count;kwType(k,ch);if(count>=30&&!ndgAsked){ndgAsked=true;nudge('keys')}}
 function release(k){if(!held.has(k))return;held.delete(k);capsOf(k).forEach(b=>b.classList.remove('down'));sound(k,false)}
 /* slide to strum: a drag that starts on a key clicks each key it passes over, once */
-let strum=null;
+let strum=null,ndgAsked=false;
 grid.addEventListener('pointerdown',e=>{const b=e.target.closest('.key');if(!b)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}strum={id:e.pointerId,k:b.dataset.k};press(b.dataset.k)});
 grid.addEventListener('pointermove',e=>{if(!strum||strum.id!==e.pointerId)return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.key');
   if(!b||!grid.contains(b)||b.dataset.k===strum.k)return;release(strum.k);strum.k=b.dataset.k;press(strum.k,false)});
@@ -905,16 +950,26 @@ const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localSto
 const curView=()=>document.documentElement.dataset.view;
 /* K1: what you type floats up above the board in the theme's lettering, then fades after 2 s idle */
 let kwOn=store('niftykeys-words')!=='0',kwT=0;
-function kwFade(ms){clearTimeout(kwT);kw.classList.remove('out');kwT=setTimeout(()=>{kw.classList.add('out');kwT=setTimeout(()=>{kw.textContent='';kw.classList.remove('out')},650)},ms)}
+function kwFade(ms){clearTimeout(kwT);kw.classList.remove('out');kwT=setTimeout(()=>{kw.classList.add('out');kwT=setTimeout(()=>{kw.textContent='';kwSize(1);kw.classList.remove('out')},650)},ms)}
+/* a word never loses letters: the line shrinks to fit, and once that makes it small the oldest whole words leave first */
+let kwK=1;
+function kwFit(){const L=kw.children;if(!L.length)return kwSize(1);
+  const room=kw.clientWidth*.95,wide=()=>{const z=L[L.length-1];return(z.offsetLeft+z.offsetWidth-L[0].offsetLeft)/kwK};
+  let w=wide();
+  while(room/w<.55){const i=[...L].findIndex(s=>s.textContent===' ');if(i<0||i===L.length-1)break;for(let n=0;n<=i;n++)L[0].remove();w=wide()}
+  while(room/w<.24&&L.length>1){L[0].remove();w=wide()}
+  kwSize(Math.min(1,room/w))}
+function kwSize(k){kwK=k;kw.style.setProperty('--k',k.toFixed(3))}
 function kwType(k,ch){
   if(!kwOn||ch===false)return;
   if(k==='Enter'){kwFade(0);return}
   if(k==='Backspace')kw.lastChild?.remove();
   else{ch=k==='Space'?' ':ch===undefined?(LEG[k]||'').toLowerCase():ch;if(ch.length!==1)return;
     const s=document.createElement('span');s.textContent=ch;kw.append(s);
-    while(kw.childElementCount>1&&kw.scrollWidth>kw.clientWidth+1)kw.firstChild.remove()}
+    kwFit()}
+  if(k==='Backspace')kwFit();
   kwFade(2000)}
-const kwSet=on=>{kwOn=on;kwTog.setAttribute('aria-pressed',on);if(!on){clearTimeout(kwT);kw.textContent=''}};
+const kwSet=on=>{kwOn=on;kwTog.setAttribute('aria-pressed',on);if(!on){clearTimeout(kwT);kw.textContent='';kwSize(1)}};
 kwTog.addEventListener('click',()=>{kwSet(!kwOn);store('niftykeys-words',kwOn?'1':'0')});
 kwSet(kwOn);
 /* O1: on the first visit the caps dip in a left-to-right wave (no sound, audio needs a tap first) with a small hint */
@@ -955,13 +1010,14 @@ function caret(){const el=box.children[cur];if(!el)return;const L=el.children,n=
   car.style.cssText=`left:${x-1}px;top:${s.offsetTop+s.offsetHeight*.1}px;height:${s.offsetHeight*.8}px`;
   const lh=el.offsetHeight||1;box.style.transform=`translateY(${-Math.max(0,Math.round(el.offsetTop/lh)-1)*lh}px)`}
 /* every letter, space and backspace sounds like the picked switch (the caps are on the other tab) */
-function tick(c){const m=c===' '?'space':c==='\b'?'backspace':PUNCT[c]||(/^[a-z]$/i.test(c)?'Key'+c.toUpperCase():/^\d$/.test(c)?'Digit'+c:'KeyG');sound(m,true);setTimeout(()=>sound(m,false),70);light(c)}
-/* live board: built once from ROWS; light(c) dips the key for the typed character */
+function tick(c){const m=c===' '?'space':c==='\b'?'backspace':PUNCT[c]||(/^[a-z]$/i.test(c)?'Key'+c.toUpperCase():/^\d$/.test(c)?'Digit'+c:'KeyG');sound(m,true);setTimeout(()=>sound(m,false),70);light(c);countEl.textContent=++count}
+/* live board: a copy of the Keys board in the same caps; light(c) presses the key for the typed character */
 const PUNCT={',':'Comma','.':'Period','/':'Slash',';':'Semicolon',"'":'Quote','[':'BracketLeft',']':'BracketRight','-':'Minus','=':'Equal','\\':'Backslash',' ':'Space','\b':'Backspace'};
-$('tt-live').innerHTML=ROWS.map(r=>'<div>'+r.map(([c,l,w=1])=>`<span data-k="${c}" style="--w:${w}">${l&&l.length===1?esc(l):''}</span>`).join('')+'</div>').join('');
+{const b=board.cloneNode(true);b.className='board used';for(const a of['id','role','aria-labelledby','hidden'])b.removeAttribute(a);b.querySelectorAll('.sw,.st,.cue').forEach(e=>e.remove());
+  b.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));$('tt-live').append(b)}
 const liveT={};
 function light(c){const k=PUNCT[c]||(/^[a-z]$/i.test(c)?'Key'+c.toUpperCase():/^\d$/.test(c)?'Digit'+c:'');const el=k&&$('tt-live').querySelector(`[data-k="${k}"]`);if(!el)return;
-  el.classList.add('on');clearTimeout(liveT[k]);liveT[k]=setTimeout(()=>el.classList.remove('on'),110)}
+  el.classList.add('down');clearTimeout(liveT[k]);liveT[k]=setTimeout(()=>el.classList.remove('down'),110)}
 function key(c){const sec=Math.min(DUR-1,Math.floor((performance.now()-t0)/1000));
   if(/\s/.test(c)){if(!typed[cur])return;const ok=typed[cur]===tw[cur];ok?okK++:(badK++,errs[sec]++);box.children[cur].classList.toggle('err',!ok);cur++;typed[cur]='';tick(' ');return}
   const t=typed[cur],w=tw[cur];if(t.length>=w.length+12)return;
@@ -1575,7 +1631,8 @@ const limit=(word,n)=>Math.max(CFG.minSecs,CFG.readSecs+word.length/(CFG.cpsFirs
 const nameOf=n=>typeof monsterName==='function'?monsterName(n):(isBoss(n)?'Boss ':'')+NAMES[n-1];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const between=([a,b])=>a+(Math.random()*(b-a+1)|0);
-function setWord(word,secs){state.word=word;state.typed='';state.dirty=false;state.max=state.left=secs;state.hold=0}
+let early=0; /* letters typed ahead while the clock was still held */
+function setWord(word,secs){early=0;state.word=word;state.typed='';state.dirty=false;state.max=state.left=secs;state.hold=0}
 function nextWord(){
   state.mode='word';
   if(!state.bag.length)state.bag=shuffle(WORDLISTS[CFG.len[state.level-1]]).filter(w=>w!==state.word);
@@ -1715,6 +1772,7 @@ function hud(){
     :hiding?`Type HIDE! ${state.hides} / ${state.need}`:fin?'Finisher! Type it before time runs out':'';
   $('rpg-note').textContent=state.note||(ph==='intro'?(boss?'BOSS FIGHT! ':'')+nameOf(n)+' appears!'+(boss&&!state.seenHide?' When it charges, type HIDE to dodge.':''):ph==='ready'&&n===1&&best?'Your best: '+runText(best):'');
   if(end&&state.result){const won=ph==='victory',r=state.result;
+    const tr=$('rpg-trophy');tr.hidden=!won;root.classList.toggle('won',won);if(won&&!tr.firstChild)tr.innerHTML=MONSTERS.map((m,i)=>`<i style="--n:${i-4.5}">${m.svg()}</i>`).join('');
     $('rpg-end').textContent=won?'Victory!':`${nameOf(n)} wins this round`;
     const isBest=best===r;
     $('rpg-final').textContent=(won?`All ${CFG.levels} monsters beaten`:`${state.why||'Out of hearts.'} You reached level ${n} of ${CFG.levels}`)+`. Score ${r.score}, time ${clock(r.secs)}.`;
@@ -1830,7 +1888,7 @@ function attack(note){
   wordFX.reset();state.hearts=Math.max(0,state.hearts-1);state.lost++;flash('attack',300);hurt(1);
   if(!state.hearts)return lose(note==='Too slow!'?'The last word ran out of time.':note); /* focus stays put: a Space still being typed must not press "Try again" */
   state.note=note;advance();lockUntil=performance.now()+CFG.timeoutGraceMs;rest();hud()}
-function lose(why){state.phase='over';state.note='';state.mode='word';state.why=why;overAt=performance.now();finish(false);hud()}
+function lose(why){state.phase='over';state.note='';state.mode='word';state.stagger=0;state.why=why;overAt=performance.now();finish(false);hud()}
 let overAt=0;
 function timeout(){
   if(state.mode==='hide')return blast();
@@ -1847,7 +1905,7 @@ function hideDone(){
   state.typed='';
   if(++state.hides<state.need){hud();return}
   blastFx(false);state.seenHide=true;state.score+=CFG.scoreDodge;state.stagger=CFG.stagger;nextWord();
-  state.note=`Dodged! ${nameOf(state.level)} is STAGGERED. Bonus damage!`;lockUntil=performance.now()+300;hud()}
+  state.note='Dodged! It is staggered: double damage!';lockUntil=performance.now()+300;hud()}
 function ultimate(){
   if(state.phase!=='fight'||flying||state.mode!=='word'||state.meter<CFG.meter)return;
   const w=shuffle(FINISHERS.filter(f=>f!==state.word))[0];
@@ -1874,6 +1932,7 @@ const complete=()=>state.mode==='hide'?hideDone():land();
 function key(c){
   if(/\s/.test(c)){tick(' ');return false}
   c=c.toLowerCase();if(state.typed.length>=state.word.length+6)return false;
+  if(early===1&&state.typed.length===1&&c===state.word[0]&&c!==state.word[1]){early=0;tick(c);return false} /* a leftover key matched by luck; this is the real first letter */
   const wrong=c!==state.word[state.typed.length];
   if(wrong&&state.mode==='hide'){tick(c);return penalise()} /* no Backspace needed while hiding: the wrong letter just costs time */
   state.typed+=c;tick(c);
@@ -1885,7 +1944,10 @@ inp.addEventListener('input',e=>{
   if(raw===ZW+state.typed)return;
   const ph=state.phase;
   if(ph==='won'||ph==='intro'){skip();rest();return} /* phone keyboards send no usable keydown */
-  if(ph==='over'||ph==='victory'||performance.now()<lockUntil){rest();return}
+  if(ph==='over'||ph==='victory'){rest();return}
+  if(performance.now()<lockUntil){ /* the last word's leftover keys are ignored, but they still sound, and the right letters of a word already on screen count */
+    if(!del)for(const c of v.slice(state.typed.length))if(!flying&&ph==='fight'&&c.toLowerCase()===state.word[state.typed.length]){early++;if(key(c))break}else tick(c);
+    paint();rest();return}
   if(ph!=='fight'){if(del||!v.trim()){rest();return}start()}
   const p=state.typed;
   if(v.startsWith(p)){for(const c of v.slice(p.length))if(key(c))break}
@@ -1953,7 +2015,7 @@ const pressFns=[],paintFns=[];
 const onPress=f=>pressFns.push(f),onPaint=f=>paintFns.push(f);
 const watch=(el,cls)=>new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(!t.dataset?.k||!t.classList.contains(cls)||(' '+m.oldValue+' ').includes(' '+cls+' '))continue;
   const r=t.getBoundingClientRect();if(r.width)pressFns.forEach(f=>f({k:t.dataset.k,el:t,x:r.left+r.width/2,y:r.top+r.height/2}))}}).observe(el,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
-watch($('#grid'),'down');watch($('#tt-live'),'on');
+watch($('#grid'),'down');watch($('#tt-live'),'down');
 /* a landed hit in the monster game shakes the world too */
 {const mon=$('#mon');new MutationObserver(ms=>{if(mon.classList.contains('hit')&&ms.some(m=>!(m.oldValue||'').includes('hit'))){const r=mon.getBoundingClientRect();pressFns.forEach(f=>f({k:'',el:mon,x:r.left+r.width/2,y:r.top+r.height/2,big:true}))}}).observe(mon,{attributes:true,attributeOldValue:true,attributeFilter:['class']})}
 /* canvas colours: resolve light-dark() variables through a hidden element */
@@ -1994,7 +2056,7 @@ function range(g,w,base,amp,step,seed,c,cs,k){
 }
 /* the horizon sits just above the board's far edge, wherever the layout puts it */
 let hz=0;
-const place=()=>{const h=innerHeight;hz=root.dataset.view==='keys'?Math.max(h*.2,document.getElementById('view-keys').getBoundingClientRect().top+scrollY-4):h*(innerWidth<760?.5:.6)};
+const place=()=>{const h=innerHeight;hz=root.dataset.view==='keys'?Math.max(h*.2,document.getElementById('view-keys').getBoundingClientRect().top+scrollY-4):h*(innerWidth<760?.5:.6);root.style.setProperty('--bt',Math.round(hz)+'px')};
 const rgba=(c,a)=>{const m=c.match(/[\d.]+/g).map(Number),k=c.startsWith('color')?255:1;return`rgba(${m[0]*k},${m[1]*k},${m[2]*k},${a})`};
 /* sky, sun and ground never move, so they are painted once and reused; only the hills and the rings redraw */
 const still0=document.createElement('canvas'),fog=document.createElement('canvas');
